@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PAC-MAN AI</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+	<div class="page-scanline" aria-hidden="true"></div>
+	<div class="app-layout">
+		<aside class="sidebar">
+			<div class="brand-block">
+				<p class="brand-title">PAC-MAN AI</p>
+				<p class="brand-subtitle">Search Algorithm Visualizer</p>
+			</div>
+
+			<section class="sidebar-section" aria-label="Algorithms">
+				<div class="section-label">Algorithms</div>
+				<div class="algorithm-list" role="group" aria-label="Select algorithm">
+					<button type="button" class="sidebar-btn algorithm-btn" data-algorithm="bfs">BFS</button>
+					<button type="button" class="sidebar-btn algorithm-btn" data-algorithm="dfs">DFS</button>
+					<button type="button" class="sidebar-btn algorithm-btn" data-algorithm="ids">IDS</button>
+					<button type="button" class="sidebar-btn algorithm-btn" data-algorithm="astar">A*</button>
+				</div>
+				<button type="button" class="sidebar-btn run-all-btn" id="run-all-btn">Run All</button>
+			</section>
+
+			<section class="sidebar-section algorithm-info-section" aria-label="Algorithm info">
+				<div class="section-label">Algorithm Info</div>
+				<div id="algorithm-info" class="algorithm-info">BFS — Queue — Optimal &amp; Complete</div>
+			</section>
+
+			<section class="sidebar-section" aria-label="Speed control">
+				<div class="section-label">Speed</div>
+				<div class="speed-control">
+					<span class="speed-label">Min</span>
+					<input id="speed-slider" type="range" min="1" max="100" value="45" aria-label="Animation speed">
+					<span class="speed-label">Max</span>
+				</div>
+			</section>
+
+			<section class="sidebar-section" aria-label="Legend">
+				<div class="section-label">Legend</div>
+				<ul class="legend-list">
+					<li><span class="legend-swatch explored-swatch"></span>Explored</li>
+					<li><span class="legend-swatch path-swatch"></span>Path</li>
+					<li><span class="legend-swatch start-swatch"></span>Start</li>
+					<li><span class="legend-swatch goal-swatch"></span>Goal</li>
+					<li><span class="legend-swatch wall-swatch"></span>Wall</li>
+				</ul>
+			</section>
+
+			<button type="button" class="sidebar-btn edit-maze-btn" id="edit-maze-btn">Edit Maze</button>
+			<button type="button" class="sidebar-btn reset-btn" id="reset-btn">Reset</button>
+
+			<footer class="sidebar-footer">
+				<p>AI Lab Project</p>
+				<p>FastAPI + Jinja2 Search Visualizer</p>
+			</footer>
+		</aside>
+
+		<main class="main-content">
+			<section class="stats-bar" aria-label="Algorithm stats">
+				<article class="stat-card" data-algorithm-card="bfs">
+					<div class="stat-card-title">BFS</div>
+					<div class="stat-grid">
+						<div class="stat-row"><span>Nodes</span><strong class="stat-nodes">---</strong></div>
+						<div class="stat-row"><span>Cost</span><strong class="stat-cost">---</strong></div>
+						<div class="stat-row"><span>Time</span><strong class="stat-time">---</strong></div>
+					</div>
+				</article>
+				<article class="stat-card" data-algorithm-card="dfs">
+					<div class="stat-card-title">DFS</div>
+					<div class="stat-grid">
+						<div class="stat-row"><span>Nodes</span><strong class="stat-nodes">---</strong></div>
+						<div class="stat-row"><span>Cost</span><strong class="stat-cost">---</strong></div>
+						<div class="stat-row"><span>Time</span><strong class="stat-time">---</strong></div>
+					</div>
+				</article>
+				<article class="stat-card" data-algorithm-card="ids">
+					<div class="stat-card-title">IDS</div>
+					<div class="stat-grid">
+						<div class="stat-row"><span>Nodes</span><strong class="stat-nodes">---</strong></div>
+						<div class="stat-row"><span>Cost</span><strong class="stat-cost">---</strong></div>
+						<div class="stat-row"><span>Time</span><strong class="stat-time">---</strong></div>
+					</div>
+				</article>
+				<article class="stat-card" data-algorithm-card="astar">
+					<div class="stat-card-title">A*</div>
+					<div class="stat-grid">
+						<div class="stat-row"><span>Nodes</span><strong class="stat-nodes">---</strong></div>
+						<div class="stat-row"><span>Cost</span><strong class="stat-cost">---</strong></div>
+						<div class="stat-row"><span>Time</span><strong class="stat-time">---</strong></div>
+					</div>
+				</article>
+			</section>
+
+			<section class="maze-stage" aria-label="Maze visualization">
+				<div class="maze-panel">
+					<div id="maze-grid" class="maze-grid" aria-live="polite"></div>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<script src="{{ url_for('static', path='script.js') }}"></script>
+</body>
+</html>
